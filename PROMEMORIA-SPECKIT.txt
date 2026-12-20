@@ -1,0 +1,21 @@
+﻿PROMEMORIA - COME USARE SPEC KIT IN CLAUDE CODE DESKTOP
+=======================================================
+
+1. Apri Claude Desktop -> scheda Code e seleziona questa cartella.
+
+2. SOLO LA PRIMA VOLTA nel progetto, incolla questo comando:
+
+/speckit-constitution Parla sempre in italiano semplice: chi legge non è un programmatore. Niente push, pubblicazioni o cancellazioni senza ok esplicito. Usa solo versioni reali di librerie verificate e scrivi test veri per ogni funzione. Prima di dichiarare finito un lavoro esegui RepoGuard (se presente) e non usare mai --no-verify o commenti che zittiscono gli avvisi.
+
+3. Per creare l'app (o aggiungere una funzione grande), usa questi comandi in ordine:
+
+   /speckit-specify    + descrivi la tua idea in italiano semplice
+   /speckit-plan       (prepara il piano tecnico)
+   /speckit-tasks      (spezza il lavoro in passi piccoli)
+   /speckit-implement  (costruisce tutto passo per passo)
+
+4. Per piccoli ritocchi dopo, scrivi normalmente in chat senza /.
+
+5. Prima di pubblicare su GitHub, controlla il progetto con RepoGuard.
+
+(Questo file è escluso da Git solo sul tuo PC: non finirà su GitHub.)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome_app">Snake Remake</string>
+    <color name="sfondo">#0B1220</color>
+    <style name="TemaGioco" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sfondo</item>
+        <item name="android:colorBackground">@color/sfondo</item>
+    </style>
+</resources>

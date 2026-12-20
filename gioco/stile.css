@@ -1,0 +1,211 @@
+:root {
+  --sfondo: #0b1220;
+  --testo: #eaf2ff;
+  --tenue: #a9b8d4;
+  --verde: #3ddc97;
+  --scuro: #0b1220;
+  --bordo: #2b3b5e;
+  --raggio: 16px;
+  --carattere: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Come uno schermo a cristalli liquidi: due colori soli, niente curve. */
+:root[data-tema="classico"] {
+  --sfondo: #a9c04b;
+  --testo: #1f2a14;
+  --tenue: #1f2a14;
+  --verde: #1f2a14;
+  --scuro: #a9c04b;
+  --bordo: #1f2a14;
+  --raggio: 0;
+  --carattere: "Cascadia Mono", Consolas, "Droid Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font-family: var(--carattere);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main { height: 100%; }
+
+.schermata {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  gap: 16px;
+  padding: 16px;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
+h1 span { display: block; color: var(--verde); }
+h2 { font-size: 2rem; }
+
+.aiuto { color: var(--tenue); }
+@media not all and (pointer: coarse) { .solo-dito { display: none !important; } }
+@media (pointer: coarse) { .solo-tastiera { display: none; } }
+
+button {
+  min-width: 220px;
+  min-height: 56px;
+  padding: 12px 24px;
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: transparent;
+  color: var(--testo);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.principale { border-color: var(--verde); background: var(--verde); color: var(--scuro); }
+button:focus-visible { outline: 3px solid var(--testo); outline-offset: 3px; }
+button:active { transform: scale(0.97); }
+
+input[type="range"] { width: min(280px, 100%); height: 48px; margin: -12px 0; accent-color: var(--verde); cursor: pointer; }
+input[type="range"]:focus-visible { outline: 3px solid var(--testo); }
+.velocita { font-size: 1.15rem; }
+.velocita strong { display: inline-block; min-width: 1.2em; font-size: 1.6rem; font-weight: 700; }
+
+fieldset { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 12px; padding: 0; width: 100%; text-align: center; }
+.scelta { position: relative; cursor: pointer; }
+.scelta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.scelta span {
+  display: grid;
+  place-items: center;
+  min-width: 140px;
+  min-height: 56px;
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  font-weight: 600;
+}
+.scelta input[type="checkbox"] + span::after { content: "no"; font-weight: 400; }
+.scelta input[type="checkbox"]:checked + span::after { content: "sì"; }
+.scelta input:checked + span { border-color: var(--verde); background: var(--verde); color: var(--scuro); }
+.scelta input:focus-visible + span { outline: 3px solid var(--testo); outline-offset: 3px; }
+
+.premio { padding: 6px 16px; border-radius: var(--raggio); background: var(--verde); color: var(--scuro); font-weight: 700; }
+
+#avviso {
+  position: fixed;
+  inset: auto 16px 16px;
+  margin: 0 auto;
+  width: fit-content;
+  padding: 10px 16px;
+  border: 2px solid var(--testo);
+  border-radius: var(--raggio);
+  background: var(--sfondo);
+  text-align: center;
+  pointer-events: none;
+}
+#avviso:empty { display: none; }
+
+/* Stesso riquadro per domande e pausa. */
+dialog, #pausa {
+  max-width: min(360px, 100vw - 32px);
+  padding: 24px;
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--sfondo);
+  color: var(--testo);
+  text-align: center;
+}
+dialog::backdrop { background: rgb(0 0 0 / 60%); }
+dialog h2 { font-size: 1.5rem; }
+dialog button { margin-top: 16px; }
+
+#elenco-campi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 170px));
+  gap: 12px;
+}
+@media (min-width: 620px) { #elenco-campi { grid-template-columns: repeat(3, 170px); } }
+#elenco-campi button { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 10px; font-size: 1rem; }
+#elenco-campi canvas { width: 100px; height: 100px; border: 2px solid var(--bordo); }
+#elenco-campi span { font-weight: 400; font-size: 0.95rem; }
+#elenco-campi [aria-pressed="true"] { border-color: var(--verde); border-width: 4px; padding: 8px; }
+
+#pausa, #conto { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; }
+#pausa { display: grid; gap: 16px; }
+#conto {
+  /* Senza riquadro: durante il conto si deve vedere dov'è il serpente. */
+  opacity: 0.7;
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+#metti-pausa { display: grid; place-items: center; min-width: 48px; width: 48px; min-height: 48px; padding: 0; }
+#metti-pausa span { width: 14px; height: 18px; border: solid var(--testo); border-width: 0 5px; }
+
+#tasti { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; }
+#tasti button { display: grid; place-items: center; min-width: 0; min-height: 64px; padding: 0; }
+#tasti span { width: 24px; height: 20px; background: currentcolor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#tasti [data-direzione="su"] { grid-column: 2; }
+#tasti [data-direzione="sinistra"] { grid-column: 1; }
+#tasti [data-direzione="sinistra"] span { rotate: -90deg; }
+#tasti [data-direzione="giu"] span { rotate: 180deg; }
+#tasti [data-direzione="destra"] span { rotate: 90deg; }
+
+.tabellone { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: var(--lato-campo); }
+.tabellone { font-size: 1.15rem; color: var(--tenue); }
+.tabellone strong { color: var(--testo); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.grande { font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--verde); }
+
+/* Durante la partita il dito guida il serpente e non deve muovere la pagina. */
+#partita { position: relative; touch-action: none; --altro: 100px; --lato-campo: min(100%, 100dvh - var(--altro)); }
+#partita:has(#tasti:not([hidden])) { --altro: 252px; }
+
+/* Telefono in orizzontale: i tasti stanno di fianco al campo. */
+@media (min-aspect-ratio: 9/5) {
+  #partita:has(#tasti:not([hidden])) { --altro: 100px; }
+  #tasti { position: absolute; right: 16px; bottom: 16px; }
+}
+
+#campo {
+  width: var(--lato-campo);
+  aspect-ratio: 1;
+  border: 2px solid var(--bordo);
+  border-radius: calc(var(--raggio) * 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
+
+/* Nel classico anche la barra della velocità usa solo i due colori. */
+[data-tema="classico"] input[type="range"] { appearance: none; background: transparent; }
+[data-tema="classico"] input[type="range"]::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 12px;
+  border: 2px solid var(--testo);
+}
+[data-tema="classico"] input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 32px;
+  margin-top: -12px;
+  background: var(--testo);
+}

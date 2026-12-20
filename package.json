@@ -1,0 +1,14 @@
+{
+  "name": "snake-remake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remake moderno di uno Snake da vecchio telefono, per PC e Android",
+  "scripts": {
+    "test:motore": "node --test \"tests/motore/*.test.js\"",
+    "test:schermate": "playwright test --project=pc --project=telefono",
+    "test:android": "playwright test --project=android"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

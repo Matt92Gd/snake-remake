@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it" data-tema="moderno">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Snake Remake</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <main>
+    <section id="menu" class="schermata">
+      <h1>Snake <span>Remake</span></h1>
+      <p>Mangia, cresci, non morderti.</p>
+      <button id="riprendi" class="principale" hidden>Riprendi</button>
+      <button id="gioca" class="principale" data-primo>Gioca</button>
+      <label class="velocita" for="velocita">Velocità <strong id="valore-velocita">4</strong></label>
+      <input id="velocita" type="range" min="1" max="9" step="1" value="4">
+      <button id="scegli-campo" data-vai="campi">Campo: <span id="nome-campo">Campo libero</span></button>
+      <p id="record-menu">Nessun record</p>
+      <button id="vai-opzioni" data-vai="opzioni">Opzioni</button>
+      <p id="aiuto-dito" class="aiuto solo-dito">Scorri il dito per girare</p>
+      <p class="aiuto solo-tastiera">Gira con le frecce oppure W A S D</p>
+    </section>
+
+    <section id="campi" class="schermata" hidden>
+      <h2>Campi</h2>
+      <div id="elenco-campi"></div>
+      <button data-vai="menu">Menu</button>
+    </section>
+
+    <section id="opzioni" class="schermata" hidden>
+      <h2>Opzioni</h2>
+      <fieldset>
+        <legend>Aspetto</legend>
+        <label class="scelta"><input type="radio" name="tema" value="moderno" checked><span>Moderno</span></label>
+        <label class="scelta"><input type="radio" name="tema" value="classico"><span>Classico</span></label>
+      </fieldset>
+      <fieldset class="solo-dito">
+        <legend>Comandi</legend>
+        <label class="scelta"><input type="radio" name="comandi" value="dito" checked><span>Dito</span></label>
+        <label class="scelta"><input type="radio" name="comandi" value="tasti"><span>Tasti</span></label>
+      </fieldset>
+      <fieldset>
+        <label class="scelta"><input id="suoni" type="checkbox" checked><span>Suoni</span></label>
+        <label class="scelta solo-dito"><input id="vibrazione" type="checkbox" checked><span>Vibrazione</span></label>
+      </fieldset>
+      <button id="azzera">Azzera i record</button>
+      <button data-vai="menu" data-primo>Menu</button>
+    </section>
+
+    <section id="partita" class="schermata" hidden>
+      <div class="tabellone">
+        <p>Punti <strong id="punti">0</strong></p>
+        <p id="riga-record">Record <strong id="record-partita">0</strong></p>
+        <p id="tempo-bonus" hidden>Bonus <strong></strong></p>
+        <button id="metti-pausa" aria-label="Pausa"><span></span></button>
+      </div>
+      <canvas id="campo" role="img" aria-label="Campo di gioco"></canvas>
+      <div id="tasti" hidden>
+        <button data-direzione="su" aria-label="Su"><span></span></button>
+        <button data-direzione="sinistra" aria-label="Sinistra"><span></span></button>
+        <button data-direzione="giu" aria-label="Giù"><span></span></button>
+        <button data-direzione="destra" aria-label="Destra"><span></span></button>
+      </div>
+      <p id="conto" hidden>3</p>
+      <div id="pausa" hidden>
+        <h2>Pausa</h2>
+        <button id="continua" class="principale">Riprendi</button>
+        <button id="pausa-menu">Menu</button>
+        <button id="abbandona">Abbandona</button>
+      </div>
+    </section>
+
+    <section id="fine" class="schermata" hidden>
+      <h2 id="titolo-fine">Partita finita</h2>
+      <p>Punti</p>
+      <p id="punti-finali" class="grande">0</p>
+      <p id="nuovo-record" class="premio" hidden>Nuovo record</p>
+      <p>Record <strong id="record-finale">0</strong></p>
+      <button id="rigioca" class="principale" data-primo>Rigioca</button>
+      <button data-vai="menu">Menu</button>
+    </section>
+  </main>
+
+  <p id="avviso" role="status"></p>
+
+  <dialog id="domanda" aria-labelledby="titolo-domanda">
+    <h2 id="titolo-domanda">Sei sicuro?</h2>
+    <p id="testo-domanda">Non si può tornare indietro.</p>
+    <button id="annulla" class="principale">Annulla</button>
+    <button id="si">Sì</button>
+  </dialog>
+
+  <script src="js/campi.js"></script>
+  <script src="js/motore.js"></script>
+  <script src="js/salvataggio.js"></script>
+  <script src="js/comandi.js"></script>
+  <script src="js/disegno.js"></script>
+  <script src="js/suoni.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

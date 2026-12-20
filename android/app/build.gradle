@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// La firma definitiva sta fuori dal progetto, così non può finire online per sbaglio.
+// Senza quei file si costruisce solo la versione di prova.
+def cartellaFirma = new File(System.getProperty('user.home'), '.android/snake-remake')
+def fileFirma = new File(cartellaFirma, 'firma.properties')
+def firma = new Properties()
+if (fileFirma.exists()) fileFirma.withInputStream { firma.load(it) }
+
+android {
+    namespace = 'app.snakeremake'
+    compileSdk = 35
+    buildToolsVersion = '35.0.0'
+
+    defaultConfig {
+        applicationId = 'app.snakeremake'
+        minSdk = 29
+        targetSdk = 35
+        versionCode = 3
+        versionName = '1.0.0'
+    }
+
+    signingConfigs {
+        if (fileFirma.exists()) {
+            definitiva {
+                storeFile = new File(cartellaFirma, firma['archivio'])
+                storePassword = firma['password']
+                keyAlias = firma['alias']
+                keyPassword = firma['password']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName('definitiva')
+        }
+        debug {
+            // App separata: la prova non tocca mai quella definitiva e i suoi record.
+            applicationIdSuffix = '.prova'
+            versionNameSuffix = '-prova'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Il gioco è uno solo: l'app prende gli stessi file usati sul PC, senza copie.
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../gioco']
+        }
+    }
+}
