@@ -15,7 +15,7 @@ Appunto temporaneo per chi controlla: va tolto prima di salvare il file in Git.
 - Da completare in seguito: niente
 -->
 
-# ciao prova Constitution
+# Snake Remake Constitution
 
 ## Core Principles
 

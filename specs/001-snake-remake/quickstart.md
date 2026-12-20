@@ -1,6 +1,6 @@
 # Guida alle prove: Snake Remake
 
-Vale a gioco costruito. I comandi si scrivono in PowerShell, nella cartella `ciao prova`.
+Vale a gioco costruito. I comandi si scrivono in PowerShell, nella cartella `Snake Remake`.
 
 ## Giocare sul PC
 
